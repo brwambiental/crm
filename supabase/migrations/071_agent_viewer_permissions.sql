@@ -1,5 +1,5 @@
 -- ============================================================
--- 060 — Permissões de Agente e Visualizador (BRW Global CRM)
+-- 071 — Permissões de Agente e Visualizador (BRW Global CRM)
 --
 -- 1. Só Proprietário/Administrador reatribuem negócios. O Agente pode
 --    apenas assumir um negócio sem responsável (atribuir a si mesmo).
@@ -93,7 +93,9 @@ BEGIN
         USING ERRCODE = '42501';
     END IF;
   ELSIF NEW.assigned_to IS DISTINCT FROM OLD.assigned_to
-        AND NOT (OLD.assigned_to IS NULL AND NEW.assigned_to = current_profile_id()) THEN
+        AND NOT (OLD.assigned_to IS NULL AND NEW.assigned_to = current_profile_id())
+        -- Liberar o próprio negócio (inclui leave_account, migration 061).
+        AND NOT (NEW.assigned_to IS NULL AND OLD.assigned_to = current_profile_id()) THEN
     RAISE EXCEPTION 'Only owners and admins can reassign deals'
       USING ERRCODE = '42501';
   END IF;

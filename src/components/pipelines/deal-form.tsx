@@ -65,7 +65,7 @@ export function DealForm({
   const supabase = createClient();
   const { accountId, defaultCurrency, profile } = useAuth();
   // Agente: só assume para si um negócio sem responsável; reatribuir
-  // e excluir são de Proprietário/Administrador (migration 060).
+  // e excluir são de Proprietário/Administrador (migration 071).
   const canReassign = useCan("reassign");
   const canDelete = useCan("delete-records");
   const initialAssignee = deal?.assigned_to ?? "";

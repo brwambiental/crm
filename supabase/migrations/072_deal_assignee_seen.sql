@@ -1,5 +1,5 @@
 -- ============================================================
--- 061 — Negócios novos não vistos pelo responsável (BRW Global CRM)
+-- 072 — Negócios novos não vistos pelo responsável (BRW Global CRM)
 --
 -- Badge com número ao lado de "Funis" (e no sino do mobile): quantos
 -- negócios abertos estão atribuídos a mim e eu ainda não abri.

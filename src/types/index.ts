@@ -1,5 +1,6 @@
 import type { AccountRole } from "@/lib/auth/roles";
 import type { InteractiveMessagePayload } from "@/lib/whatsapp/interactive";
+import type { ContactReferralSource } from "@/lib/contacts/referral-source";
 
 export type {
   InteractiveMessagePayload,
@@ -121,6 +122,8 @@ export interface Contact {
   /** Embutido no quadro de Funis (valor dos campos personalizados). */
   custom_values?: { value: string | null; field?: { field_name: string } | null }[];
   avatar_url?: string;
+  referral_source?: ContactReferralSource | null;
+  referral_received_at?: string | null;
   created_at: string;
   updated_at: string;
   /** Hydrated by queries that embed `contact_tags(tags(*))` (e.g. the
@@ -402,7 +405,7 @@ export interface Deal {
   contact_id: string | null;
   conversation_id?: string;
   assigned_to?: string;
-  /** Quando o responsável abriu o negócio (migration 061). NULL = novo. */
+  /** Quando o responsável abriu o negócio (migration 072). NULL = novo. */
   assignee_seen_at?: string | null;
   title: string;
   value: number;

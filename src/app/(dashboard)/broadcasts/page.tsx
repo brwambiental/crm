@@ -64,7 +64,7 @@ export default function BroadcastsPage() {
   const t = useTranslations('Broadcasts.page');
   const tStatus = useTranslations('Broadcasts.status');
   const tGate = useTranslations('GatedButton');
-  // Disparos: só Proprietário/Administrador (migration 060).
+  // Disparos: só Proprietário/Administrador (migration 071).
   const canCreate = useCan('manage-broadcasts');
   const [broadcasts, setBroadcasts] = useState<Broadcast[]>([]);
   const [loading, setLoading] = useState(true);

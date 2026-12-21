@@ -133,7 +133,7 @@ describe("capability predicates", () => {
   });
 });
 
-describe("agent/viewer permissions (migration 060)", () => {
+describe("agent/viewer permissions (migration 071)", () => {
   it("only owner and admin reassign, delete records and manage broadcasts", () => {
     for (const fn of [canReassign, canDeleteRecords, canManageBroadcasts]) {
       expect(fn("owner")).toBe(true);

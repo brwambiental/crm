@@ -75,6 +75,7 @@ import {
 } from '@/components/presence/presence-dot';
 import { InviteMemberDialog } from './invite-member-dialog';
 import { MobileActionBar } from '@/components/layout/mobile-action-bar';
+import { LeaveAccountCard } from './leave-account-card';
 import { SettingsPanelHead } from './settings-panel-head';
 import { ROLE_META } from './role-meta';
 
@@ -569,6 +570,8 @@ export function MembersTab() {
           )}
         </div>
       </RequireRole>
+
+      <LeaveAccountCard memberCount={members.length} />
 
       <InviteMemberDialog
         open={inviteOpen}

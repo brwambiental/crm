@@ -1,10 +1,9 @@
 "use client";
 
-import { APP_INTL_LOCALE } from "@/lib/intl-locale";
 import type { Deal, PipelineStage } from "@/types";
 import { Calendar, Check, X } from "lucide-react";
 import { formatCurrency } from "@/lib/currency";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useAuth } from "@/hooks/use-auth";
 import { sourceLabel, stripLpSuffix } from "@/lib/leads/source-label";
 
@@ -15,8 +14,8 @@ interface DealCardProps {
   isOverlay?: boolean;
 }
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString(APP_INTL_LOCALE, {
+function formatDate(dateStr: string, locale: string) {
+  return new Date(dateStr).toLocaleDateString(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -31,6 +30,7 @@ function initials(name?: string, fallback?: string) {
 
 export function DealCard({ deal, onEdit, isOverlay }: DealCardProps) {
   const t = useTranslations("Pipelines.card");
+  const locale = useLocale();
   const contactLabel = deal.contact?.name || deal.contact?.phone || t("noContact");
   // Card do lead: Empresa → Nome completo → Origem → Valor → responsável.
   const companyLabel = deal.contact?.company?.trim() || stripLpSuffix(deal.title) || deal.title;
@@ -41,7 +41,7 @@ export function DealCard({ deal, onEdit, isOverlay }: DealCardProps) {
   );
   const assigneeLabel = deal.assignee?.full_name || null;
   const { profile } = useAuth();
-  // Atribuído a mim e ainda não aberto (migration 061).
+  // Atribuído a mim e ainda não aberto (migration 072).
   const isNewForMe =
     !!profile?.id &&
     deal.assigned_to === profile.id &&
@@ -110,7 +110,7 @@ export function DealCard({ deal, onEdit, isOverlay }: DealCardProps) {
         {deal.expected_close_date && (
           <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
             <Calendar className="h-3 w-3" />
-            {formatDate(deal.expected_close_date)}
+            {formatDate(deal.expected_close_date, locale)}
           </span>
         )}
       </div>

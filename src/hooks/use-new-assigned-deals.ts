@@ -10,7 +10,7 @@ export const DEAL_SEEN_EVENT = "brwcrm:deal-seen";
 
 /**
  * Quantos negócios abertos estão atribuídos ao usuário logado e ele
- * ainda não abriu (deals.assignee_seen_at IS NULL — migration 061).
+ * ainda não abriu (deals.assignee_seen_at IS NULL — migration 072).
  * Usado no badge de "Funis" (menu lateral) e no sino do mobile.
  */
 export function useNewAssignedDeals(): number {
@@ -32,7 +32,7 @@ export function useNewAssignedDeals(): number {
         .eq("status", "open")
         .is("assignee_seen_at", null);
       if (cancelled) return;
-      // Antes da migration 061 a coluna não existe: sem badge.
+      // Antes da migration 072 a coluna não existe: sem badge.
       setCount(error ? 0 : (n ?? 0));
     };
 

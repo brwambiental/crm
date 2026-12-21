@@ -150,7 +150,7 @@ function downloadBlob(filename: string, content: string) {
 }
 
 export default function BroadcastDetailPage() {
-  // Excluir e retomar disparos: só Proprietário/Administrador (migration 060).
+  // Excluir e retomar disparos: só Proprietário/Administrador (migration 071).
   const canManage = useCan('manage-broadcasts');
   const params = useParams();
   const router = useRouter();

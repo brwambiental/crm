@@ -111,23 +111,23 @@ export function canTransferOwnership(role: AccountRole): boolean {
 /**
  * Owner / admin: assign a deal to another member. Agents may only
  * claim an unassigned deal for themselves (enforced by the
- * `deals_guard_reassign` trigger, migration 060).
+ * `deals_guard_reassign` trigger, migration 071).
  */
 export function canReassign(role: AccountRole): boolean {
   return hasMinRole(role, "admin");
 }
 
-/** Owner / admin: delete contacts and deals (migration 060). */
+/** Owner / admin: delete contacts and deals (migration 071). */
 export function canDeleteRecords(role: AccountRole): boolean {
   return hasMinRole(role, "admin");
 }
 
-/** Owner / admin: create, edit and send broadcasts (migration 060). */
+/** Owner / admin: create, edit and send broadcasts (migration 071). */
 export function canManageBroadcasts(role: AccountRole): boolean {
   return hasMinRole(role, "admin");
 }
 
-/** Every member, viewers included: add notes to a contact (migration 060). */
+/** Every member, viewers included: add notes to a contact (migration 071). */
 export function canAddNotes(role: AccountRole): boolean {
   return hasMinRole(role, "viewer");
 }
