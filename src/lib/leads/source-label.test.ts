@@ -20,7 +20,7 @@ describe("sourceLabel", () => {
 
 describe("stripLpSuffix", () => {
   it("remove o sufixo da landing page", () => {
-    expect(stripLpSuffix("Grupo Zimmermann — LP Data Scanner")).toBe("Grupo Zimmermann");
+    expect(stripLpSuffix("Grupo Zimmermann — LP BRW Global")).toBe("Grupo Zimmermann");
     expect(stripLpSuffix("Proposta anual")).toBe("Proposta anual");
   });
 });

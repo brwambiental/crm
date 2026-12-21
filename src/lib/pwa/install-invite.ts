@@ -1,4 +1,4 @@
-// Regras do convite de instalação do PWA (Data Scanner CRM).
+// Regras do convite de instalação do PWA (BRW Global CRM).
 //
 // - Primeiro acesso: o convite aparece.
 // - Se a pessoa cancelar ("Agora não", X ou recusar o prompt do
@@ -12,7 +12,7 @@
 //
 // Estado guardado no localStorage do navegador (por aparelho).
 
-export const INVITE_KEY = "dscrm.pwa.invite";
+export const INVITE_KEY = "brwcrm.pwa.invite";
 export const MAX_LOGIN_REMINDERS = 3;
 
 export interface InviteState {
@@ -68,7 +68,7 @@ export function readState(storage: StorageLike): InviteState {
     if (!raw) {
       // Quem já tinha cancelado na versão anterior (chave antiga) entra
       // direto no regime dos 3 lembretes.
-      if (storage.getItem("dscrm.pwa.dismissedAt")) {
+      if (storage.getItem("brwcrm.pwa.dismissedAt")) {
         return { ...INITIAL_STATE, dismissed: true };
       }
       return { ...INITIAL_STATE };

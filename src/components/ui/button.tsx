@@ -34,7 +34,7 @@ const buttonVariants = cva(
         "icon-lg": "size-9",
       },
     },
-    // Botões de ação do Data Scanner CRM: 48px de altura, alinhados aos campos.
+    // Botões de ação do BRW Global CRM: 48px de altura, alinhados aos campos.
     // Tamanhos sm/xs/icon e as variantes ghost/link continuam compactos.
     compoundVariants: [
       {

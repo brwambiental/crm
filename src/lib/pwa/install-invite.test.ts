@@ -55,9 +55,9 @@ describe("PWA install invite", () => {
 
   it("persists through storage and tolerates bad data", () => {
     const st = memoryStorage();
-    st.setItem("dscrm.pwa.invite", "{not json");
+    st.setItem("brwcrm.pwa.invite", "{not json");
     expect(readState(st)).toEqual(INITIAL_STATE);
-    st.setItem("dscrm.pwa.invite", JSON.stringify(onDismiss(INITIAL_STATE)));
+    st.setItem("brwcrm.pwa.invite", JSON.stringify(onDismiss(INITIAL_STATE)));
     registerLogin(st);
     expect(shouldShow(readState(st))).toBe(true);
   });
@@ -69,7 +69,7 @@ describe("resetState (?instalar)", () => {
     const mem = new Map<string, string>();
     const storage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
     writeState(storage, { ...INITIAL_STATE, accepted: true });
-    mem.set("dscrm.pwa.dismissedAt", "1");
+    mem.set("brwcrm.pwa.dismissedAt", "1");
     expect(shouldShow(readState(storage))).toBe(false);
     resetState(storage);
     expect(shouldShow(readState(storage))).toBe(true);

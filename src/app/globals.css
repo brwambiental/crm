@@ -70,7 +70,7 @@
  * THEMING — two orthogonal dimensions
  *
  *   1. MODE   (light / dark)  → neutral surfaces. Selected with
- *      `document.documentElement.dataset.mode`. Defaults to dark.
+ *      `document.documentElement.dataset.mode`. Defaults to light.
  *   2. ACCENT (violet / …)    → the primary color only. Selected
  *      with `document.documentElement.dataset.theme`.
  *
@@ -95,41 +95,40 @@
 
 /* ---- MODE: neutral surfaces ---- */
 
-/* Superfícies neutras no estilo do painel da Cloudflare (Kumo):
- * cinzas sem matiz, camadas por luminosidade (canvas < base < tint)
- * e bordas finas de 1px. */
+/* Superfícies do manual BRW: Papel, Névoa e branco no modo claro;
+ * derivações do Marinho BRW no modo escuro. */
 :root,
 html[data-mode="dark"] {
-  --background: oklch(0.1 0 0);
-  --foreground: oklch(0.97 0 0);
-  --card: oklch(0.17 0 0);
-  --card-2: oklch(0.205 0 0);
-  --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.17 0 0);
-  --popover-foreground: oklch(0.97 0 0);
-  --secondary: oklch(0.205 0 0);
-  --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.205 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #0b0930;
+  --foreground: #f7f9fc;
+  --card: #14104a;
+  --card-2: #1a1559;
+  --card-foreground: #f7f9fc;
+  --popover: #14104a;
+  --popover-foreground: #f7f9fc;
+  --secondary: #1f1a63;
+  --secondary-foreground: #f7f9fc;
+  --muted: #1f1a63;
+  --muted-foreground: #b4b8d8;
+  --accent: #28226f;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.32 0 0);
+  --border: #312b7a;
   /* Borda de campos com 3:1 sobre o fundo (WCAG 1.4.11). */
-  --input: oklch(0.5 0 0);
-  --control: oklch(0.205 0 0);
-  --hairline: oklch(0.269 0 0);
-  --focus: oklch(0.935 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --input: #7a78b0;
+  --control: #1a1559;
+  --hairline: #28226f;
+  --focus: #eef3f9;
+  --chart-2: #4dad33;
+  --chart-3: #3abff0;
+  --chart-4: #069539;
+  --chart-5: #9a99a8;
   --radius: 0.5rem;
-  --sidebar: oklch(0.12 0 0);
-  --sidebar-foreground: oklch(0.97 0 0);
-  --sidebar-accent: oklch(0.205 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
+  --sidebar: #1b1464;
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #2f2785;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #38308f;
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;
@@ -137,36 +136,36 @@ html[data-mode="dark"] {
 }
 
 html[data-mode="light"] {
-  --background: oklch(0.9875 0 0);
-  --foreground: oklch(0.21 0.006 285.885);
-  --card: oklch(1 0 0);
-  --card-2: oklch(0.97 0 0);
-  --card-foreground: oklch(0.21 0.006 285.885);
+  --background: #f7f9fc;
+  --foreground: #1b1464;
+  --card: #ffffff;
+  --card-2: #f7f9fc;
+  --card-foreground: #1b1464;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.145 0 0);
+  --popover-foreground: #1b1464;
+  --secondary: #eef3f9;
+  --secondary-foreground: #1b1464;
+  --muted: #eef3f9;
+  --muted-foreground: #5b6178;
+  --accent: #eef3f9;
+  --accent-foreground: #1b1464;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.145 0 0 / 0.1);
+  --border: #d9e1ec;
   /* Borda de campos com 3:1 sobre o branco (WCAG 1.4.11). */
-  --input: oklch(0.66 0 0);
+  --input: #8089a0;
   --control: oklch(1 0 0);
-  --hairline: oklch(0.935 0 0);
-  --focus: oklch(0.15 0 0);
-  --chart-2: oklch(0.6 0 0);
-  --chart-3: oklch(0.7 0 0);
-  --chart-4: oklch(0.8 0 0);
-  --chart-5: oklch(0.87 0 0);
+  --hairline: #d9e1ec;
+  --focus: #1b1464;
+  --chart-2: #069539;
+  --chart-3: #3abff0;
+  --chart-4: #4dad33;
+  --chart-5: #706f6f;
   --radius: 0.5rem;
-  --sidebar: oklch(0.98 0 0);
-  --sidebar-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-accent: oklch(0.96 0 0);
-  --sidebar-accent-foreground: oklch(0.145 0 0);
-  --sidebar-border: oklch(0.935 0 0);
+  --sidebar: #1b1464;
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #2f2785;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #38308f;
   --status-good: #0b7f0b;
   --status-warning: #946100;
   --status-serious: #c2532a;
@@ -175,23 +174,43 @@ html[data-mode="light"] {
 
 /* ---- ACCENT: primary color ---- */
 
-/* Padrão: laranja Data Scanner (#ff4602). */
+/* Padrão: Azul BRW (#166eb6), 5,2:1 com texto branco. */
 :root,
-html[data-theme="datascanner"] {
-  /* Laranja um pouco mais escuro que o #ff4602 da marca para o texto
-   * branco dos botões passar no contraste AA (4,7:1). O símbolo da
-   * marca continua no tom original. */
-  --primary: oklch(0.58 0.21 35.5);
-  --primary-foreground: oklch(1 0 0);
-  --primary-hover: oklch(0.54 0.2 35.5);
-  --primary-ring: oklch(0.5 0.19 35.5);
-  --primary-soft: oklch(0.58 0.21 35.5 / 0.12);
-  --primary-soft-2: oklch(0.58 0.21 35.5 / 0.2);
-  --ring: oklch(0.58 0.21 35.5);
-  --chart-1: oklch(0.661 0.229 35.5);
-  --sidebar-primary: oklch(0.58 0.21 35.5);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-ring: oklch(0.58 0.21 35.5);
+html[data-theme="brwglobal"] {
+  --primary: #166eb6;
+  --primary-foreground: #ffffff;
+  --primary-hover: #125c99;
+  --primary-ring: #125c99;
+  --primary-soft: rgb(22 110 182 / 0.12);
+  --primary-soft-2: rgb(22 110 182 / 0.2);
+  --ring: #166eb6;
+  --chart-1: #166eb6;
+  --sidebar-primary: #166eb6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #166eb6;
+}
+
+/* Superfície Marinho BRW (#1b1464) para o menu lateral, igual nos dois
+ * modos. Redefine só os tokens usados dentro dele. */
+.brw-navy {
+  --card: #1b1464;
+  --card-foreground: #ffffff;
+  --background: #1b1464;
+  --foreground: #ffffff;
+  --muted: #2a2279;
+  --muted-foreground: #c9cce8;
+  --accent: #2f2785;
+  --accent-foreground: #ffffff;
+  --border: #38308f;
+  --hairline: #38308f;
+  --sidebar: #1b1464;
+  --focus: #ffffff;
+}
+.brw-navy :is(.text-primary, [class*="[&_svg]:text-primary"] svg) {
+  color: #3abff0 !important;
+}
+.brw-navy .text-amber-300 {
+  color: #fcd34d !important;
 }
 
 html[data-theme="violet"] {
@@ -323,7 +342,7 @@ html[data-theme="rose"] {
   html[data-mode="light"] :is(.text-violet-100, .hover\:text-violet-100:hover, .text-violet-200, .hover\:text-violet-200:hover, .text-violet-300, .hover\:text-violet-300:hover, .text-violet-400, .hover\:text-violet-400:hover, .text-violet-500, .hover\:text-violet-500:hover) { color: oklch(49.1% .27 292.581); }
   /* Texto na cor primária sobre fundo escuro: tom mais claro (≥6:1). */
   html[data-mode="dark"] :is(.text-primary, .hover\:text-primary:hover) {
-    color: oklch(0.72 0.17 40);
+    color: #6ccdf4;
   }
 }
 

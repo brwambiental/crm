@@ -43,7 +43,7 @@ export function sourceLabel(raw?: string | null): string | null {
     .join(" ");
 }
 
-/** Remove o sufixo automático " — LP Data Scanner" dos títulos de negócio. */
+/** Remove o sufixo automático " — LP BRW Global" dos títulos de negócio. */
 export function stripLpSuffix(title?: string | null): string {
-  return (title ?? "").replace(/\s*[—–-]\s*LP Data Scanner\s*$/i, "").trim();
+  return (title ?? "").replace(/\s*[—–-]\s*LP BRW Global\s*$/i, "").trim();
 }

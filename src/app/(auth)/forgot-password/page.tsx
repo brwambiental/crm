@@ -106,7 +106,7 @@ export default function ForgotPasswordPage() {
       <GlowFrame>
         <Card className="w-full max-w-md rounded-[24px] border-border bg-card">
           <CardHeader className="items-center text-center">
-            <BrandWordmark className="mx-auto mb-4 h-8 text-foreground" />
+            <BrandWordmark className="mx-auto mb-4 h-8" />
             <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
             <CardDescription className="text-muted-foreground">
               {t("desc")}

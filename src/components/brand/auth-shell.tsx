@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 
 // Moldura das telas de login e cadastro: o cartão centralizado original,
-// com o logo completo do Data Scanner centralizado no topo (no lugar do
+// com o logotipo BRW GLOBAL centralizado no topo (no lugar do
 // ícone pequeno). Mesmo layout no mobile e no desktop.
 //
 // `glow`: acrescenta só o efeito de luz por cima do cartão (ver
@@ -41,7 +41,7 @@ export function AuthShell({
         {glow && <CardGlow />}
         <Card className="w-full max-w-md rounded-[24px] border-border bg-card">
           <CardHeader className="justify-items-center text-center">
-            <BrandWordmark className="mb-4 h-8 text-foreground" />
+            <BrandWordmark className="mb-4 h-8" />
             <CardTitle className="text-xl text-foreground">{title}</CardTitle>
             {description && (
               <CardDescription className="text-muted-foreground">

@@ -232,7 +232,7 @@ export function explainMetaError(
   if (code === 133010) {
     return build(
       'Este número de telefone ainda não está registrado na WhatsApp Cloud API. Informe o PIN da ' +
-        'verificação em duas etapas abaixo e salve de novo para o Data Scanner CRM registrá-lo (POST /register).',
+        'verificação em duas etapas abaixo e salve de novo para o BRW Global CRM registrá-lo (POST /register).',
       'pin',
       'user',
     )
@@ -273,7 +273,7 @@ export function explainMetaError(
   // --- Account state ------------------------------------------------------
   if (code === 131031) {
     return build(
-      'A Meta restringiu ou bloqueou esta conta do WhatsApp Business, então o Data Scanner CRM não consegue ' +
+      'A Meta restringiu ou bloqueou esta conta do WhatsApp Business, então o BRW Global CRM não consegue ' +
         'conectá-la. Abra Gerenciador de Negócios da Meta → Qualidade da conta (ou Gerenciador do WhatsApp → Visão geral) ' +
         'para ver a restrição e contestá-la.',
       'meta_account',

@@ -1,4 +1,4 @@
-/* Data Scanner CRM — service worker (PWA).
+/* BRW Global CRM — service worker (PWA).
  *
  * Deliberately conservative: the app is per-user and real-time, so we
  * never cache HTML or API responses. We only:
@@ -7,7 +7,7 @@
  *   - serve /offline.html when a page navigation fails with no network.
  * Supabase / any cross-origin request is not touched.
  */
-const VERSION = "dscrm-v1";
+const VERSION = "brwcrm-v1";
 const STATIC_CACHE = `${VERSION}-static`;
 const OFFLINE_URL = "/offline.html";
 

@@ -1,7 +1,7 @@
 // Efeito de luz do login: um feixe desenhado com caracteres ASCII
 // pequenos (densos e claros no centro, ralos e escuros nas bordas) que se
 // abre e se espalha ao encostar no cartão, faíscas minúsculas, uma linha
-// de luz fina na borda de cima do cartão e o brilho quente que entra
+// de luz fina na borda de cima do cartão e o brilho azul que entra
 // nele. Tudo decorativo (aria-hidden, sem cliques) e determinístico: o
 // mesmo desenho no servidor e no navegador.
 
@@ -91,7 +91,7 @@ export function CardGlow() {
         className="absolute inset-x-[-12%] bottom-0 h-1/2"
         style={{
           background:
-            "radial-gradient(ellipse 50% 100% at 50% 100%, oklch(0.78 0.19 66 / 0.6) 0%, oklch(0.68 0.2 52 / 0.32) 40%, oklch(0.58 0.19 42 / 0.1) 70%, transparent 92%)",
+            "radial-gradient(ellipse 50% 100% at 50% 100%, oklch(0.78 0.15 242 / 0.6) 0%, oklch(0.68 0.15 253 / 0.32) 40%, oklch(0.58 0.15 261 / 0.1) 70%, transparent 92%)",
           filter: "blur(16px)",
         }}
       />
@@ -100,7 +100,7 @@ export function CardGlow() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 22% 100% at 50% 100%, oklch(0.9 0.19 94 / 0.95) 0%, oklch(0.82 0.19 76 / 0.75) 25%, oklch(0.7 0.2 56 / 0.38) 58%, transparent 92%)",
+            "radial-gradient(ellipse 22% 100% at 50% 100%, oklch(0.9 0.15 220 / 0.95) 0%, oklch(0.82 0.15 234 / 0.75) 25%, oklch(0.7 0.15 250 / 0.38) 58%, transparent 92%)",
           filter: "blur(16px)",
         }}
       />
@@ -109,7 +109,7 @@ export function CardGlow() {
         className="absolute inset-x-[4%] bottom-0 h-1/4"
         style={{
           background:
-            "radial-gradient(ellipse 46% 100% at 50% 100%, oklch(0.95 0.15 98 / 0.85) 0%, oklch(0.88 0.19 88 / 0.55) 30%, oklch(0.75 0.19 66 / 0.2) 65%, transparent 90%)",
+            "radial-gradient(ellipse 46% 100% at 50% 100%, oklch(0.95 0.15 217 / 0.85) 0%, oklch(0.88 0.15 225 / 0.55) 30%, oklch(0.75 0.15 242 / 0.2) 65%, transparent 90%)",
           filter: "blur(8px)",
         }}
       />
@@ -125,7 +125,7 @@ export function CardGlow() {
           maskImage: GLYPH_MASK,
           WebkitMaskImage: GLYPH_MASK,
           backgroundImage:
-            "radial-gradient(ellipse 50% 100% at 50% 100%, oklch(0.94 0.17 96) 0%, oklch(0.86 0.19 84) 20%, oklch(0.76 0.19 64) 40%, oklch(0.62 0.17 46 / 0.7) 60%, oklch(0.48 0.07 52 / 0.32) 80%, oklch(0.42 0.02 60 / 0.18) 100%)",
+            "radial-gradient(ellipse 50% 100% at 50% 100%, oklch(0.94 0.15 218) 0%, oklch(0.86 0.15 228) 20%, oklch(0.76 0.15 244) 40%, oklch(0.62 0.15 258 / 0.7) 60%, oklch(0.48 0.07 253 / 0.32) 80%, oklch(0.42 0.02 247 / 0.18) 100%)",
           WebkitBackgroundClip: "text",
           backgroundClip: "text",
           color: "transparent",
@@ -144,8 +144,8 @@ export function CardGlow() {
             width: s.size,
             height: s.size,
             opacity: s.opacity,
-            background: "oklch(0.93 0.17 92)",
-            boxShadow: "0 0 3px 0.5px oklch(0.84 0.19 74 / 0.6)",
+            background: "#3abff0",
+            boxShadow: "0 0 3px 0.5px rgb(58 191 240 / 0.6)",
           }}
         />
       ))}
@@ -156,18 +156,18 @@ export function CardGlow() {
 /** Linha de luz na borda de cima do cartão e o brilho que entra nele. */
 export function CardGlowSpill() {
   const line =
-    "linear-gradient(90deg, transparent 0%, oklch(0.55 0.15 45 / 0.4) 8%, oklch(0.74 0.19 60) 24%, oklch(0.9 0.19 92) 40%, oklch(0.97 0.12 100) 50%, oklch(0.9 0.19 92) 60%, oklch(0.74 0.19 60) 76%, oklch(0.55 0.15 45 / 0.4) 92%, transparent 100%)";
+    "linear-gradient(90deg, transparent 0%, oklch(0.55 0.15 259 / 0.4) 8%, oklch(0.74 0.15 247) 24%, oklch(0.9 0.15 221) 40%, oklch(0.97 0.12 215) 50%, oklch(0.9 0.15 221) 60%, oklch(0.74 0.15 247) 76%, oklch(0.55 0.15 259 / 0.4) 92%, transparent 100%)";
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-0 h-60 overflow-hidden rounded-t-[24px]"
     >
-      {/* Luz quente descendo pelo cartão, larga como o leque. */}
+      {/* Luz azul descendo pelo cartão, larga como o leque. */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 62% 80% at 50% 0%, oklch(0.7 0.17 58 / 0.26) 0%, oklch(0.6 0.15 50 / 0.1) 45%, transparent 80%)",
+            "radial-gradient(ellipse 62% 80% at 50% 0%, oklch(0.7 0.15 249 / 0.26) 0%, oklch(0.6 0.15 255 / 0.1) 45%, transparent 80%)",
         }}
       />
       {/* Bloom da linha. */}

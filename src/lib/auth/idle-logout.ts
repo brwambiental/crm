@@ -1,4 +1,4 @@
-// Logout por inatividade (Data Scanner CRM).
+// Logout por inatividade (BRW Global CRM).
 //
 // Depois de IDLE_LOGOUT_MS sem nenhuma interação (clique, toque, tecla,
 // rolagem) em nenhuma aba, a sessão é encerrada e a pessoa volta para o

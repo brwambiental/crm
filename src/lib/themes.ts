@@ -14,7 +14,7 @@
  */
 
 export const THEME_IDS = [
-  "datascanner",
+  "brwglobal",
   "violet",
   "emerald",
   "cobalt",
@@ -24,20 +24,18 @@ export const THEME_IDS = [
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-export const DEFAULT_THEME: ThemeId = "datascanner";
+export const DEFAULT_THEME: ThemeId = "brwglobal";
 
-// Chave nova para que todos comecem no tema Data Scanner após a
-// reformulação visual; a escolha de modo (claro/escuro) é preservada.
-export const STORAGE_KEY = "dscrm.theme";
+// Chave nova para que todos comecem no tema BRW Global.
+export const STORAGE_KEY = "brwcrm.theme";
 
 /**
  * MODE — the light/dark dimension, orthogonal to the accent theme.
  *
  * The CSS variables live in `src/app/globals.css` under
  * `html[data-mode="..."]` blocks (neutral surfaces only). Applied
- * at runtime via `document.documentElement.dataset.mode`. Dark is
- * the historical default and stays the app's identity; light is the
- * opt-in eye-strain-friendly alternative.
+ * at runtime via `document.documentElement.dataset.mode`. Light is
+ * the default, following the BRW brand manual (60% light surfaces).
  *
  * Persisted under its own localStorage key so it composes freely
  * with the accent choice (you can run Violet-light or Violet-dark).
@@ -46,9 +44,9 @@ export const MODES = ["light", "dark"] as const;
 
 export type Mode = (typeof MODES)[number];
 
-export const DEFAULT_MODE: Mode = "dark";
+export const DEFAULT_MODE: Mode = "light";
 
-export const MODE_STORAGE_KEY = "wacrm.mode";
+export const MODE_STORAGE_KEY = "brwcrm.mode";
 
 export function isMode(value: unknown): value is Mode {
   return (
@@ -71,10 +69,10 @@ export interface ThemeMeta {
 
 export const THEMES: ReadonlyArray<ThemeMeta> = [
   {
-    id: "datascanner",
-    name: "Data Scanner",
-    tagline: "Padrão: o laranja da marca Data Scanner.",
-    swatch: "oklch(0.661 0.229 35.5)",
+    id: "brwglobal",
+    name: "BRW Global",
+    tagline: "Padrão: o Azul BRW do manual de marca.",
+    swatch: "#166eb6",
   },
   {
     id: "violet",

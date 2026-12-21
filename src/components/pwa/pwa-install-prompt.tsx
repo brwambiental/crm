@@ -193,8 +193,8 @@ export function PwaInstallPrompt() {
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[71] mx-auto outline-none max-w-md animate-in fade-in slide-in-from-bottom-full duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:slide-in-from-bottom-0 motion-reduce:duration-200 rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-2xl sm:right-6 sm:bottom-6 sm:left-auto sm:mx-0 sm:w-96"
     >
       <div className="flex items-start gap-3">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#ff4602]">
-          <BrandMark className="size-7 brightness-0 invert" />
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#1b1464]">
+          <BrandMark className="size-8" />
         </div>
         <div className="min-w-0 flex-1">
           <h2 id="pwa-install-title" className="text-base font-semibold text-foreground">

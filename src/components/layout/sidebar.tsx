@@ -114,9 +114,10 @@ interface SidebarProps {
 
 import { useTranslations } from "next-intl";
 import { BrandMark } from "@/components/brand/brand-mark";
+import { BrandWordmark } from "@/components/brand/brand-wordmark";
 import { SidebarToggleIcon } from "@/components/icons/sidebar-toggle-icon";
 
-const SIDEBAR_KEY = "dscrm.sidebar";
+const SIDEBAR_KEY = "brwcrm.sidebar";
 
 export function Sidebar({ open = false, onClose }: SidebarProps) {
   const t = useTranslations("Sidebar");
@@ -206,7 +207,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
       <aside
         className={cn(
           // Mobile: fixed drawer that slides in from the left.
-          "fixed inset-y-0 left-0 z-40 flex h-full w-72 max-w-[85vw] flex-col rounded-r-[12px] border-r border-border bg-card",
+          "brw-navy fixed inset-y-0 left-0 z-40 flex h-full w-72 max-w-[85vw] flex-col rounded-r-[12px] border-r border-border bg-card",
           "transition-transform duration-200 ease-out will-change-transform",
           open ? "translate-x-0" : "-translate-x-full",
           // Desktop: static, always visible — reset all the mobile framing.
@@ -228,10 +229,8 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           )}
         >
           <Link href="/dashboard" className="flex items-center gap-2" title={t("title")}>
-            <BrandMark className="h-8 w-8" />
-            <span className={cn("truncate text-sm font-semibold text-foreground", hideWhenCollapsed)}>
-              {t("title")}
-            </span>
+            <BrandMark className={cn("hidden h-8 w-8", collapsed && "lg:block")} />
+            <BrandWordmark tone="negative" title={t("title")} className={cn("h-7", hideWhenCollapsed)} />
           </Link>
           <button
             type="button"

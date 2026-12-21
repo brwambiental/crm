@@ -1,11 +1,11 @@
-// Link de redefinição de senha enviado pelo n8n (Data Scanner CRM).
+// Link de redefinição de senha enviado pelo n8n (BRW Global CRM).
 //
 // O Supabase self-hosted do CRM não tem SMTP. Em vez de depender do
 // e-mail do Supabase, o servidor gera o token de recuperação (admin
 // generateLink) e monta o link para /auth/callback com token_hash —
 // o mesmo caminho que o callback já aceita — e o n8n envia o e-mail.
 
-export const DEFAULT_SITE_URL = "https://crm.datascanner.com.br";
+export const DEFAULT_SITE_URL = "https://crm.brwglobal.cloud";
 
 /** Base fixa para o link (nunca o Host da requisição: evita links
  *  apontando para domínio de terceiros via cabeçalho forjado). */

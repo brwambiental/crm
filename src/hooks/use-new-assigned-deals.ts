@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 
 /** Disparado depois de marcar um negócio como visto, para o badge
  *  atualizar na hora (sem esperar o Realtime). */
-export const DEAL_SEEN_EVENT = "dscrm:deal-seen";
+export const DEAL_SEEN_EVENT = "brwcrm:deal-seen";
 
 /**
  * Quantos negócios abertos estão atribuídos ao usuário logado e ele

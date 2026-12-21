@@ -1,5 +1,5 @@
 -- ============================================================
--- 060 — Permissões de Agente e Visualizador (Data Scanner CRM)
+-- 060 — Permissões de Agente e Visualizador (BRW Global CRM)
 --
 -- 1. Só Proprietário/Administrador reatribuem negócios. O Agente pode
 --    apenas assumir um negócio sem responsável (atribuir a si mesmo).

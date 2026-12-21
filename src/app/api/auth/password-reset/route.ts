@@ -4,7 +4,7 @@
 // 2. Monta o link https://<site>/auth/callback?token_hash=…&type=recovery
 //    &next=/reset-password (ver src/lib/auth/password-reset.ts).
 // 3. Envia {email, nome, link} ao webhook do n8n, que manda o e-mail
-//    "Redefina sua senha" pelo SMTP da Data Scanner.
+//    "Redefina sua senha" pelo SMTP da BRW Global.
 //
 // Sempre responde { ok: true } (mesmo para e-mail sem conta), para não
 // revelar quem tem cadastro. Limite: 3 pedidos por e-mail e 10 por IP
