@@ -17,8 +17,9 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { useTranslations } from 'next-intl';
+import { MIN_PASSWORD_LENGTH } from '@/lib/auth/password-policy';
 
-const MIN_PASSWORD = 8;
+const MIN_PASSWORD = MIN_PASSWORD_LENGTH;
 
 export function PasswordForm() {
   const t = useTranslations('Settings.profile');

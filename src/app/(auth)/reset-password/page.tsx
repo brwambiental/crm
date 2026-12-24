@@ -21,6 +21,7 @@ import Link from "next/link";
 import { BrandWordmark } from "@/components/brand/brand-wordmark";
 import { GLOW_PAGE_CLASS, GlowFrame } from "@/components/brand/card-glow";
 import { useTranslations } from "next-intl";
+import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,8 +68,8 @@ export default function ResetPasswordPage() {
       return;
     }
     // Same floor as /signup.
-    if (password.length < 6) {
-      setError(t("passwordTooShort"));
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(t("passwordTooShort", { min: MIN_PASSWORD_LENGTH }));
       return;
     }
 
@@ -195,7 +196,7 @@ export default function ResetPasswordPage() {
                   id="password"
                   type="password"
                   autoComplete="new-password"
-                  placeholder={t("passwordPlaceholder")}
+                  placeholder={t("passwordPlaceholder", { min: MIN_PASSWORD_LENGTH })}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required

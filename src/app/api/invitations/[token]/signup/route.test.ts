@@ -68,7 +68,7 @@ vi.mock('@supabase/supabase-js', () => ({
 
 import { POST } from './route'
 
-const VALID = { full_name: 'Maria Silva', email: 'Maria@Example.com', password: 'segredo123' }
+const VALID = { full_name: 'Maria Silva', email: 'Maria@Example.com', password: 'frase-longa-e-segura' }
 
 function call(body: unknown, token = 'tok-abc') {
   return POST(
@@ -110,6 +110,7 @@ describe('POST /api/invitations/[token]/signup', () => {
     for (const body of [
       { ...VALID, email: 'not-an-email' },
       { ...VALID, password: '123' },
+      { ...VALID, password: 'catorze-letras' },
       { ...VALID, full_name: '   ' },
       null,
     ]) {

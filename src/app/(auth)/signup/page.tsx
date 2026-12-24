@@ -5,6 +5,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
 import { AuthShell } from "@/components/brand/auth-shell";
 import { PasswordInput } from "@/components/brand/password-input";
 import { createClient } from "@/lib/supabase/client";
@@ -50,8 +51,8 @@ function SignupPageInner() {
       return;
     }
 
-    if (password.length < 6) {
-      setError(t("passwordTooShort"));
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(t("passwordTooShort", { min: MIN_PASSWORD_LENGTH }));
       return;
     }
 
@@ -240,8 +241,8 @@ function SignupPageInner() {
             id="password"
             autoComplete="new-password"
             enterKeyHint="next"
-            minLength={6}
-            placeholder={t("passwordPlaceholder")}
+            minLength={MIN_PASSWORD_LENGTH}
+            placeholder={t("passwordPlaceholder", { min: MIN_PASSWORD_LENGTH })}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -257,7 +258,7 @@ function SignupPageInner() {
             id="confirmPassword"
             autoComplete="new-password"
             enterKeyHint="go"
-            minLength={6}
+            minLength={MIN_PASSWORD_LENGTH}
             placeholder={t("confirmPasswordPlaceholder")}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}

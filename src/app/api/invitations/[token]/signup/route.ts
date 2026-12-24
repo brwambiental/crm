@@ -27,6 +27,7 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/ai/admin-client";
 import { hashInviteToken } from "@/lib/auth/invitations";
 import { normalizeEmail } from "@/lib/auth/password-reset";
+import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
 import {
   checkRateLimit,
   getClientIp,
@@ -36,7 +37,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const MIN_PASSWORD = 6;
+const MIN_PASSWORD = MIN_PASSWORD_LENGTH;
 const MAX_PASSWORD = 72; // bcrypt limit used by Supabase Auth
 const MAX_NAME = 120;
 
