@@ -9,7 +9,7 @@ const PT_BY_CODE: Record<string, string> = {
   email_not_confirmed: "Confirme seu e-mail antes de entrar.",
   user_already_exists: "Já existe uma conta com este e-mail.",
   email_exists: "Já existe uma conta com este e-mail.",
-  weak_password: "Senha muito fraca. Use pelo menos 8 caracteres, misturando letras e números.",
+  weak_password: "Senha muito fraca. Use pelo menos 15 caracteres.",
   same_password: "A nova senha precisa ser diferente da atual.",
   over_email_send_rate_limit: "Muitas tentativas de envio de e-mail. Aguarde alguns minutos e tente de novo.",
   over_request_rate_limit: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.",
@@ -39,6 +39,8 @@ const PT_BY_MESSAGE: [RegExp, string][] = [
 export function authErrorMessage(error: AuthErrorLike): string {
   const original = error.message ?? "";
   if ((process.env.NEXT_PUBLIC_APP_LOCALE ?? "en") !== "pt") return original;
+  // Account lock: the auth hook answers with invalid_credentials and its own text.
+  if (/^muitas tentativas/i.test(original)) return original;
   if (error.code && PT_BY_CODE[error.code]) return PT_BY_CODE[error.code];
   for (const [re, pt] of PT_BY_MESSAGE) {
     const m = original.match(re);
